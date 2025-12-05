@@ -3,62 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aventure Pirate - Nuit de l'Info</title>
+    <title>Le Village Gaulois NIRD - Résistance Numérique</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Orbitron:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Phase 1: Formulaire Mini + Pirate -->
     <div id="form-phase" class="phase active">
         <div class="form-mini-container">
-            <!-- Dialogue du Pirate -->
             <div class="pirate-dialogue">
                 <div class="pirate-speech">
-                    <div class="pirate-icon">🏴‍☠️</div>
-                    <p>"Seuls les vrais pirates peuvent entrer !"</p>
+                    <div class="pirate-icon">🧙‍♂️</div>
+                    <p>"Par Toutatis ! Seuls les vrais Gaulois peuvent entrer !"</p>
                 </div>
             </div>
             
-            <!-- Formulaire compact -->
             <div class="form-card">
                 <div class="form-header">
-                    <h2><i class="fas fa-scroll"></i> Formulaire Pirate</h2>
+                    <h2><i class="fas fa-scroll"></i> Parchemin NIRD</h2>
                 </div>
                 
                 <form id="contact-form">
-                    <div class="form-group">
-                        <label for="name">
-                            <i class="fas fa-user-pirate"></i> Ton nom de pirate
-                        </label>
-                        <input type="text" id="name" name="name" 
-                               placeholder="Ex: Capitaine Barbe Noire">
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="name">
+                                <i class="fas fa-user"></i> Nom
+                            </label>
+                            <input type="text" id="name" name="name" required placeholder="Astérix, Obélix...">
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" id="email" name="email" required placeholder="exemple@gaulois.fr">
+                        </div>
                     </div>
                     
                     <div class="form-group">
                         <label for="team-name">
-                            <i class="fas fa-flag"></i> Nom de ton équipage
+                            <i class="fas fa-flag"></i> Village/Équipe
                         </label>
-                        <input type="text" id="team-name" name="team-name" required 
-                               placeholder="Ex: Pirates du Code">
+                        <input type="text" id="team-name" name="team-name" required   placeholder="Ex: Lutèce, Armorique...">
+                        <small style="color: #D4AF37; font-size: 0.8rem; margin-top: 5px; display: block;">
+                            <i class="fas fa-info-circle"></i> Les villages légendaires: Lutèce, Armorique, Aquarium, Gergovie, Alésia, Carnutes
+                        </small>
                     </div>
                     
-                    <!-- Test Humain Fou -->
-                    <div class="human-test" id="human-test">
-                        <div class="pirate-character" id="pirate-character">
-                            <div class="pirate-body">
-                                <div class="pirate-eye"></div>
-                                <div class="pirate-patch"></div>
+                    <div class="form-group">
+                        <label for="message">
+                            <i class="fas fa-comment"></i> Message
+                        </label>
+                        <textarea id="message" name="message" rows="2" required     placeholder="Ton message de résistance numérique..."></textarea>
+                    </div>
+                    
+                    <div class="gaulois-test" id="gaulois-test">
+                        <div class="potion-container">
+                            <div class="potion-bottle">
+                                <div class="potion-liquid"></div>
                             </div>
                         </div>
                         <div class="test-question">
-                            <p>"Es-tu un vrai pirate ? Réponds !"</p>
+                            <p>"Es-tu prêt à résister aux Romains du numérique ?"</p>
                             <div class="test-options">
                                 <button type="button" class="test-btn yes-btn">
-                                    <i class="fas fa-user"></i> Oui, je suis humain
+                                    <i class="fas fa-helmet-battle"></i> Je suis Romain
                                 </button>
                                 <button type="button" class="test-btn no-btn">
-                                    <i class="fas fa-skull-crossbones"></i> Non, je suis pirate !
+                                    <i class="fas fa-dragon"></i> Je suis Gaulois !
                                 </button>
                             </div>
                         </div>
@@ -68,38 +80,35 @@
         </div>
     </div>
 
-    <!-- Phase 2: Teasing avec phrases -->
     <div id="teasing-phase" class="phase">
         <div class="teasing-container">
-            <div id="teasing-text" class="teasing-text">
-                <!-- Phrases injectées via JS -->
-            </div>
+            <div id="teasing-text" class="teasing-text"></div>
             <div class="skip-container">
-                <!-- SEULEMENT LE BOUTON "PRÊT POUR JOUER" -->
                 <button id="skip-teasing" class="skip-btn">
-                    <i class="fas fa-gamepad"></i> Prêt pour jouer !
+                    <i class="fas fa-shield"></i> Prêt pour la mission !
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Phase 3: Jeu Snake amélioré -->
     <div id="game-phase" class="phase">
         <div class="game-container">
             <div class="game-header">
-                <h2><i class="fas fa-snake"></i> Défi du Serpent</h2>
+                <h2><i class="fas fa-helmet-battle"></i> Défi de Résistance</h2>
                 <div class="game-instructions-container">
-                    <p class="game-instructions">Mange 10 pommes pour découvrir le trésor !</p>
+                    <p class="game-instructions">Affronte <strong>10 Romains</strong> pour protéger le village !</p>
+                    <p class="game-instructions" style="font-size: 0.9rem; color: #D4AF37;">
+                        <i class="fas fa-lightbulb"></i> Utilise les flèches ou les boutons pour déplacer Astérix
+                    </p>
                     <button id="start-game-btn" class="btn btn-primary start-btn">
-                        <i class="fas fa-play"></i> Commencer le jeu !
+                        <i class="fas fa-play"></i> Commencer la mission !
                     </button>
                 </div>
                 
-                <!-- Minuteur -->
                 <div class="timer-container hidden">
                     <div class="timer-display">
-                        <i class="fas fa-clock"></i>
-                        <span id="game-timer">10s</span>
+                        <i class="fas fa-hourglass-half"></i>
+                        <span id="game-timer">15s</span>
                     </div>
                     <div class="timer-bar">
                         <div class="timer-bar-fill"></div>
@@ -110,20 +119,19 @@
             <div class="game-canvas-container">
                 <canvas id="snake-game" width="500" height="400"></canvas>
                 <div id="game-over" class="game-over hidden">
-                    <h3>Le serpent est repu ! 🐍</h3>
-                    <p id="game-result-message">Il a mangé <span id="final-score">0</span> pommes !</p>
+                    <h3>Mission accomplie ! ⚔️</h3>
+                    <p id="game-result-message">Le village a affronté <span id="final-score">0</span> Romains !</p>
                     <div class="game-over-buttons">
                         <button id="retry-game" class="btn btn-secondary">
                             <i class="fas fa-redo"></i> Rejouer
                         </button>
                         <button id="continue-game" class="btn btn-primary">
-                            <i class="fas fa-forward"></i> Continuer l'aventure
+                            <i class="fas fa-forward"></i> Voir les résultats
                         </button>
                     </div>
                 </div>
             </div>
             
-            <!-- Contrôles mobiles -->
             <div class="mobile-controls hidden">
                 <div class="control-row">
                     <button class="control-btn up" data-key="ArrowUp">↑</button>
@@ -135,38 +143,28 @@
                 </div>
             </div>
             
-            <!-- Les boutons seront injectés ici par JavaScript -->
-            <div class="game-controls">
-                <!-- Boutons "Rejouer" et "Découvrir le trésor" ajoutés dynamiquement -->
-            </div>
+            <div class="game-controls"></div>
         </div>
     </div>
 
-    <!-- Phase 4: Célébration avec progression -->
     <div id="celebration-phase" class="phase">
         <div class="celebration-container">
             <div class="confetti-background"></div>
-            
-            <!-- Barre de progression sera injectée ici -->
-            
-            <!-- Résultat final -->
             <div id="final-result" class="final-result hidden">
                 <div class="result-card" id="result-card">
-                    <h1 id="result-title">RÉSULTAT</h1>
+                    <h1 id="result-title">RÉSULTAT DU VILLAGE</h1>
                     <div class="result-content">
                         <div class="team-result" id="team-result-display"></div>
                         <div class="prize-info" id="prize-display"></div>
                     </div>
                     
-                    <!-- Dialogue du pirate -->
                     <div class="pirate-message" id="pirate-message">
                         <p id="pirate-text"></p>
                     </div>
                     
                     <div class="result-actions">
-                        <!-- Bouton Quitter -->
-                        <button id="share-result" class="btn btn-quit">
-                            <i class="fas fa-door-open"></i> Quitter l'aventure
+                        <button id="share-result" class="btn btn-secondary">
+                            <i class="fas fa-home"></i> Retour au village
                         </button>
                     </div>
                 </div>
@@ -174,9 +172,55 @@
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <script src="script.js"></script>
     <script src="snake-game.js"></script>
+    
+        <script>
+        // API Helper Functions
+        async function checkWinningTeam(teamName) {
+            try {
+                const response = await fetch('/api/check-winner', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ team: teamName.toLowerCase().trim() })
+                });
+                
+                if (response.ok) {
+                    return await response.json();
+                }
+            } catch (error) {
+                console.error('Error checking winning team:', error);
+            }
+            return null;
+        }
+        
+        async function submitFormData(formData) {
+            try {
+                const response = await fetch('/api/submit-form', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    return await response.json();
+                }
+            } catch (error) {
+                console.error('Error submitting form:', error);
+            }
+            return null;
+        }
+        
+        // Exposer les fonctions API globalement
+        window.API = {
+            checkWinningTeam,
+            submitFormData
+        };
+    </script>
 </body>
 </html>

@@ -30,11 +30,11 @@ class SnakeGame {
         // Configuration
         this.gridSize = 20;
         this.tileCount = this.canvas.width / this.gridSize;
-        this.speed = 8;
-        this.targetApples = 10;
+        this.speed = 10; // Augmenté pour plus de fluidité
+        this.targetRomans = 10; // Changé de 10 à 10 (déjà bon)
         
         // Minuteur
-        this.timerDuration = 10000;
+        this.timerDuration = 5000; 
         this.timeLeft = this.timerDuration;
         this.timerInterval = null;
         this.timerActive = false;
@@ -54,8 +54,11 @@ class SnakeGame {
     
     reset() {
         this.snake = [{x: 10, y: 10}];
-        this.apples = [];
-        this.generateApple(); // UNE seule pomme au début
+        this.romans = [];
+        // Générer 10 Romains au lieu d'1
+        for (let i = 0; i < this.targetRomans; i++) {
+            this.generateRoman();
+        }
         this.dx = 0;
         this.dy = 0;
         this.score = 0;
@@ -76,25 +79,30 @@ class SnakeGame {
         this.updateTimerDisplay();
     }
     
-    generateApple() {
-        // Supprimer l'ancienne pomme avant d'en générer une nouvelle
-        this.apples = [];
-        
-        let apple;
+    generateRoman() {
+        let roman;
         let onSnake;
         let attempts = 0;
-        const maxAttempts = 100; // Pour éviter une boucle infinie
+        const maxAttempts = 100;
         
         do {
             onSnake = false;
-            apple = {
+            roman = {
                 x: Math.floor(Math.random() * this.tileCount),
                 y: Math.floor(Math.random() * this.tileCount)
             };
             
-            // Vérifier si la pomme est sur le serpent
+            // Vérifier si le Romain est sur le serpent
             for (let segment of this.snake) {
-                if (segment.x === apple.x && segment.y === apple.y) {
+                if (segment.x === roman.x && segment.y === roman.y) {
+                    onSnake = true;
+                    break;
+                }
+            }
+            
+            // Vérifier si le Romain est sur un autre Romain
+            for (let existingRoman of this.romans) {
+                if (existingRoman.x === roman.x && existingRoman.y === roman.y) {
                     onSnake = true;
                     break;
                 }
@@ -102,16 +110,18 @@ class SnakeGame {
             
             attempts++;
             if (attempts > maxAttempts) {
-                console.log("Trop d'essais pour générer une pomme, position par défaut");
-                apple = {x: 5, y: 5}; // Position par défaut
+                // Position de secours
+                roman = {
+                    x: Math.min(this.tileCount - 1, Math.floor(Math.random() * this.tileCount)),
+                    y: Math.min(this.tileCount - 1, Math.floor(Math.random() * this.tileCount))
+                };
                 break;
             }
             
         } while (onSnake);
         
-        this.apples.push(apple);
-        console.log("Nouvelle pomme générée à:", apple.x, apple.y);
-        return apple;
+        this.romans.push(roman);
+        return roman;
     }
     
     setupControls() {
@@ -159,7 +169,7 @@ class SnakeGame {
                 
                 this.keys[key] = true;
                 this.lastKey = key;
-                btn.style.backgroundColor = 'rgba(255, 215, 0, 0.5)';
+                btn.style.backgroundColor = 'rgba(212, 175, 55, 0.5)';
                 btn.style.transform = 'scale(0.9)';
                 
                 if (!this.gameStarted) {
@@ -186,7 +196,7 @@ class SnakeGame {
                 
                 this.keys[key] = true;
                 this.lastKey = key;
-                btn.style.backgroundColor = 'rgba(255, 215, 0, 0.5)';
+                btn.style.backgroundColor = 'rgba(212, 175, 55, 0.5)';
                 btn.style.transform = 'scale(0.9)';
                 
                 if (!this.gameStarted) {
@@ -298,7 +308,7 @@ class SnakeGame {
             } else if (seconds <= 5) {
                 timerElement.style.color = '#FFA500';
             } else {
-                timerElement.style.color = '#FFD700';
+                timerElement.style.color = '#D4AF37';
                 timerElement.style.animation = '';
             }
         }
@@ -311,10 +321,10 @@ class SnakeGame {
                 timerBar.style.background = 'linear-gradient(90deg, #DC143C, #FFA500)';
                 timerBar.style.animation = 'pulse 0.5s infinite alternate';
             } else if (percentage <= 60) {
-                timerBar.style.background = 'linear-gradient(90deg, #FFA500, #FFD700)';
+                timerBar.style.background = 'linear-gradient(90deg, #FFA500, #D4AF37)';
                 timerBar.style.animation = '';
             } else {
-                timerBar.style.background = 'linear-gradient(90deg, #FFD700, #8B4513)';
+                timerBar.style.background = 'linear-gradient(90deg, #D4AF37, #1E3A8A)';
                 timerBar.style.animation = '';
             }
         }
@@ -331,7 +341,7 @@ class SnakeGame {
         
         const head = {x: this.snake[0].x + this.dx, y: this.snake[0].y + this.dy};
         
-        // CORRECTION : Téléportation intelligente
+        // Téléportation intelligente
         if (head.y < 0) head.y = this.tileCount - 1;
         if (head.y >= this.tileCount) head.y = 0;
         if (head.x < 0) head.x = this.tileCount - 1;
@@ -348,35 +358,29 @@ class SnakeGame {
         
         this.snake.unshift(head);
         
-        let appleEaten = false;
-        for (let i = this.apples.length - 1; i >= 0; i--) {
-            const apple = this.apples[i];
-            if (head.x === apple.x && head.y === apple.y) {
-                this.apples.splice(i, 1);
+        let romanDefeated = false;
+        for (let i = this.romans.length - 1; i >= 0; i--) {
+            const roman = this.romans[i];
+            if (head.x === roman.x && head.y === roman.y) {
+                this.romans.splice(i, 1);
                 this.score++;
-                appleEaten = true;
-                console.log("Pomme mangée! Score:", this.score);
+                romanDefeated = true;
                 
-                // Générer une nouvelle pomme seulement si on n'a pas encore atteint 10
-                if (this.score < this.targetApples) {
-                    console.log("Génération d'une nouvelle pomme...");
-                    this.generateApple();
+                // Vérifier si on a gagné
+                if (this.score >= this.targetRomans) {
+                    this.endGame(true, 'win');
+                    return;
                 }
                 
                 this.resetTimer();
                 if (this.gameStarted) {
                     this.startTimer();
                 }
-                
-                if (this.score >= this.targetApples) {
-                    this.endGame(true, 'win');
-                    return;
-                }
                 break;
             }
         }
         
-        if (!appleEaten) {
+        if (!romanDefeated) {
             this.snake.pop();
         }
         
@@ -391,10 +395,12 @@ class SnakeGame {
     }
     
     draw() {
-        this.ctx.fillStyle = 'rgba(10, 10, 42, 0.9)';
+        // Fond du jeu
+        this.ctx.fillStyle = 'rgba(10, 42, 68, 0.9)';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         
-        this.ctx.strokeStyle = 'rgba(255, 215, 0, 0.1)';
+        // Grille
+        this.ctx.strokeStyle = 'rgba(212, 175, 55, 0.1)';
         this.ctx.lineWidth = 1;
         for (let i = 0; i < this.tileCount; i++) {
             for (let j = 0; j < this.tileCount; j++) {
@@ -402,45 +408,70 @@ class SnakeGame {
             }
         }
         
-        this.apples.forEach(apple => {
-            // Pomme dorée
-            this.ctx.fillStyle = '#FFD700';
+        // Romains (tous les 10)
+        this.romans.forEach(roman => {
+            // Corps du Romain
+            this.ctx.fillStyle = '#B22222';
             this.ctx.beginPath();
             this.ctx.arc(
-                (apple.x + 0.5) * this.gridSize,
-                (apple.y + 0.5) * this.gridSize,
-                this.gridSize * 0.35,
+                (roman.x + 0.5) * this.gridSize,
+                (roman.y + 0.5) * this.gridSize,
+                this.gridSize * 0.4,
                 0,
                 Math.PI * 2
             );
             this.ctx.fill();
             
-            this.ctx.fillStyle = 'rgba(139, 69, 19, 0.3)';
+            // Casque romain
+            this.ctx.fillStyle = '#D4AF37';
             this.ctx.beginPath();
             this.ctx.arc(
-                (apple.x + 0.3) * this.gridSize,
-                (apple.y + 0.3) * this.gridSize,
+                (roman.x + 0.5) * this.gridSize,
+                (roman.y + 0.5) * this.gridSize,
+                this.gridSize * 0.2,
+                0,
+                Math.PI * 2
+            );
+            this.ctx.fill();
+            
+            // Crête du casque
+            this.ctx.fillStyle = '#B22222';
+            this.ctx.fillRect(
+                (roman.x + 0.5) * this.gridSize - 1,
+                (roman.y + 0.3) * this.gridSize - 5,
+                2,
+                this.gridSize * 0.3
+            );
+            
+            // Reflet
+            this.ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            this.ctx.beginPath();
+            this.ctx.arc(
+                (roman.x + 0.3) * this.gridSize,
+                (roman.y + 0.3) * this.gridSize,
                 this.gridSize * 0.1,
                 0,
                 Math.PI * 2
             );
             this.ctx.fill();
             
+            // Épée
             this.ctx.fillStyle = '#8B4513';
             this.ctx.fillRect(
-                (apple.x + 0.5) * this.gridSize - 1,
-                apple.y * this.gridSize,
-                2,
-                this.gridSize * 0.2
+                (roman.x + 0.7) * this.gridSize,
+                (roman.y + 0.5) * this.gridSize,
+                this.gridSize * 0.2,
+                2
             );
         });
         
+        // Serpent (Astérix)
         this.snake.forEach((segment, index) => {
             const alpha = 1 - (index / this.snake.length) * 0.5;
             
             if (index === 0) {
                 // Tête du serpent
-                this.ctx.fillStyle = `rgba(255, 215, 0, ${alpha})`;
+                this.ctx.fillStyle = `rgba(212, 175, 55, ${alpha})`;
                 this.ctx.fillRect(
                     segment.x * this.gridSize,
                     segment.y * this.gridSize,
@@ -448,7 +479,38 @@ class SnakeGame {
                     this.gridSize
                 );
                 
-                // Yeux blancs seulement
+                // Casque gaulois
+                this.ctx.fillStyle = `rgba(30, 58, 138, ${alpha})`;
+                this.ctx.fillRect(
+                    segment.x * this.gridSize,
+                    segment.y * this.gridSize,
+                    this.gridSize,
+                    this.gridSize * 0.3
+                );
+                
+                // Ailes du casque
+                this.ctx.fillStyle = `rgba(178, 34, 34, ${alpha})`;
+                this.ctx.beginPath();
+                this.ctx.arc(
+                    segment.x * this.gridSize + this.gridSize * 0.25,
+                    segment.y * this.gridSize + this.gridSize * 0.15,
+                    this.gridSize * 0.15,
+                    0,
+                    Math.PI * 2
+                );
+                this.ctx.fill();
+                
+                this.ctx.beginPath();
+                this.ctx.arc(
+                    segment.x * this.gridSize + this.gridSize * 0.75,
+                    segment.y * this.gridSize + this.gridSize * 0.15,
+                    this.gridSize * 0.15,
+                    0,
+                    Math.PI * 2
+                );
+                this.ctx.fill();
+                
+                // Yeux
                 this.ctx.fillStyle = 'white';
                 const eyeSize = this.gridSize / 4;
                 
@@ -457,23 +519,23 @@ class SnakeGame {
                 
                 if (this.dx === 1) {
                     eyeOffsetX = 0.6;
-                    eyeOffsetY = 0.3;
+                    eyeOffsetY = 0.6;
                 } else if (this.dx === -1) {
                     eyeOffsetX = 0.2;
-                    eyeOffsetY = 0.3;
+                    eyeOffsetY = 0.6;
                 } else if (this.dy === 1) {
                     eyeOffsetX = 0.3;
-                    eyeOffsetY = 0.6;
+                    eyeOffsetY = 0.7;
                 } else if (this.dy === -1) {
                     eyeOffsetX = 0.3;
-                    eyeOffsetY = 0.2;
+                    eyeOffsetY = 0.5;
                 }
                 
                 // Premier œil
                 this.ctx.beginPath();
                 this.ctx.arc(
-                    (segment.x + eyeOffsetX) * this.gridSize + eyeSize/2,
-                    (segment.y + eyeOffsetY) * this.gridSize + eyeSize/2,
+                    (segment.x + eyeOffsetX) * this.gridSize,
+                    (segment.y + eyeOffsetY) * this.gridSize,
                     eyeSize/2,
                     0,
                     Math.PI * 2
@@ -483,9 +545,31 @@ class SnakeGame {
                 // Deuxième œil
                 this.ctx.beginPath();
                 this.ctx.arc(
-                    (segment.x + eyeOffsetX + 0.3) * this.gridSize + eyeSize/2,
-                    (segment.y + eyeOffsetY) * this.gridSize + eyeSize/2,
+                    (segment.x + eyeOffsetX + 0.4) * this.gridSize,
+                    (segment.y + eyeOffsetY) * this.gridSize,
                     eyeSize/2,
+                    0,
+                    Math.PI * 2
+                );
+                this.ctx.fill();
+                
+                // Pupilles
+                this.ctx.fillStyle = '#1E3A8A';
+                this.ctx.beginPath();
+                this.ctx.arc(
+                    (segment.x + eyeOffsetX + 0.1) * this.gridSize,
+                    (segment.y + eyeOffsetY) * this.gridSize,
+                    eyeSize/4,
+                    0,
+                    Math.PI * 2
+                );
+                this.ctx.fill();
+                
+                this.ctx.beginPath();
+                this.ctx.arc(
+                    (segment.x + eyeOffsetX + 0.5) * this.gridSize,
+                    (segment.y + eyeOffsetY) * this.gridSize,
+                    eyeSize/4,
                     0,
                     Math.PI * 2
                 );
@@ -493,7 +577,7 @@ class SnakeGame {
                 
             } else {
                 // Corps du serpent
-                this.ctx.fillStyle = `rgba(139, 69, 19, ${alpha})`;
+                this.ctx.fillStyle = `rgba(30, 58, 138, ${alpha})`;
                 this.ctx.fillRect(
                     segment.x * this.gridSize,
                     segment.y * this.gridSize,
@@ -501,7 +585,8 @@ class SnakeGame {
                     this.gridSize
                 );
                 
-                this.ctx.fillStyle = `rgba(255, 215, 0, ${alpha * 0.3})`;
+                // Détails sur le corps
+                this.ctx.fillStyle = `rgba(212, 175, 55, ${alpha * 0.5})`;
                 this.ctx.fillRect(
                     segment.x * this.gridSize + 2,
                     segment.y * this.gridSize + 2,
@@ -511,10 +596,11 @@ class SnakeGame {
             }
         });
         
-        this.ctx.fillStyle = 'rgba(255, 215, 0, 0.9)';
+        // Affichage du score
+        this.ctx.fillStyle = 'rgba(212, 175, 55, 0.9)';
         this.ctx.font = 'bold 16px Poppins';
         this.ctx.textAlign = 'center';
-        this.ctx.fillText(`Pommes: ${this.score}/10`, this.canvas.width / 2, 25);
+        this.ctx.fillText(`Romains: ${this.score}/10`, this.canvas.width / 2, 25);
     }
     
     endGame(isWin, reason) {
@@ -527,12 +613,6 @@ class SnakeGame {
             this.gameLoop = null;
         }
         
-        // Cacher la fenêtre modale
-        const gameOverElement = document.getElementById('game-over');
-        if (gameOverElement) {
-            gameOverElement.classList.add('hidden');
-        }
-        
         // Afficher les boutons directement sous le jeu
         const gameControls = document.querySelector('.game-controls');
         if (gameControls) {
@@ -541,14 +621,13 @@ class SnakeGame {
                     <i class="fas fa-redo"></i> Rejouer
                 </button>
                 <button id="see-treasure" class="btn btn-primary">
-                    <i class="fas fa-treasure-chest"></i> Découvrir le trésor
+                    <i class="fas fa-treasure-chest"></i> Voir le butin
                 </button>
             `;
             
             // Ajouter les écouteurs d'événements
             document.getElementById('replay-game').addEventListener('click', () => {
                 this.reset();
-                // S'assurer que le minuteur reste visible
                 const timerContainer = document.querySelector('.timer-container');
                 if (timerContainer) {
                     timerContainer.classList.remove('hidden');
@@ -570,8 +649,6 @@ class SnakeGame {
     }
     
     start() {
-        console.log("Démarrage du jeu Snake...");
-        
         this.reset();
         
         if (this.gameLoop) {
@@ -585,8 +662,10 @@ class SnakeGame {
         this.dy = 0;
         this.lastKey = 'ArrowRight';
         
-        // UNE seule pomme au début
-        this.generateApple();
+        // 10 Romains au début
+        for (let i = 0; i < this.targetRomans; i++) {
+            this.generateRoman();
+        }
         
         this.resetTimer();
         
@@ -600,8 +679,6 @@ class SnakeGame {
             this.update();
             this.draw();
         }, 1000 / this.speed);
-        
-        console.log("Jeu Snake démarré avec succès !");
     }
 }
 
@@ -609,8 +686,6 @@ class SnakeGame {
 let gameInstance;
 
 function startSnakeGame() {
-    console.log("Fonction startSnakeGame appelée");
-    
     // Masquer l'écran de démarrage
     const startContainer = document.querySelector('.game-instructions-container');
     if (startContainer) {
@@ -631,7 +706,6 @@ function startSnakeGame() {
     
     // Créer ou réutiliser l'instance
     if (!gameInstance) {
-        console.log("Création d'une nouvelle instance de jeu");
         gameInstance = new SnakeGame('snake-game');
     }
     
@@ -644,8 +718,6 @@ function startSnakeGame() {
             gameInstance.setupMobileControls();
         }, 100);
     }
-    
-    console.log("Jeu prêt à jouer !");
 }
 
 // Exposer l'instance globalement
